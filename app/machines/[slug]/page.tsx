@@ -4,6 +4,7 @@ import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { Gallery } from "@/components/gallery";
 import { InquiryForm } from "@/components/inquiry-form";
+import { SavingsCalculator } from "@/components/savings-calculator";
 import { ProductCard } from "@/components/product-card";
 import { CheckIcon, ChevronLeft, PhoneIcon, WhatsAppIcon } from "@/components/icons";
 import { getCategory, getProduct, products } from "@/lib/products";
@@ -174,6 +175,12 @@ async function ProductDetail({ params }: { params: Promise<{ slug: string }> }) 
             </div>
           </aside>
         </div>
+
+        {p.slug === "biomass-pellet-burner" && (
+          <section id="savings" className="mx-auto mt-14 max-w-xl scroll-mt-24">
+            <SavingsCalculator />
+          </section>
+        )}
 
         <section className="mt-14">
           <h2 className="mb-4 font-display text-2xl font-bold text-maroon">You may also need</h2>

@@ -1,7 +1,6 @@
 "use client";
 
-import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { productInquiry } from "@/lib/site";
 import { WhatsAppIcon } from "./icons";
 
@@ -9,6 +8,11 @@ const inr = (n: number) =>
   "₹" + Math.round(n).toLocaleString("en-IN", { maximumFractionDigits: 0 });
 
 export function SavingsCalculator() {
+  const root = useRef<HTMLDivElement>(null);
+  // The page streams in after navigation, so the browser's own #savings jump finds nothing.
+  useEffect(() => {
+    if (window.location.hash === "#savings") root.current?.scrollIntoView();
+  }, []);
   const [spend, setSpend] = useState(60000);
   const [fuel, setFuel] = useState<"LPG" | "Diesel">("LPG");
   const rate = 0.5; // "up to 50%" per client catalogue
@@ -16,7 +20,7 @@ export function SavingsCalculator() {
   const yearly = monthly * 12;
 
   return (
-    <div className="overflow-hidden rounded-3xl bg-maroon text-brand-soft shadow-xl">
+    <div ref={root} className="scroll-mt-6 overflow-hidden rounded-3xl bg-maroon text-brand-soft shadow-xl">
       <div className="p-5 sm:p-7">
         <p className="text-xs font-bold tracking-[0.2em] text-brand/70">FUEL SAVINGS CALCULATOR</p>
         <h3 className="mt-1 font-display text-2xl font-bold text-brand">
@@ -84,12 +88,6 @@ export function SavingsCalculator() {
         >
           <WhatsAppIcon className="size-4" /> Get my burner quote
         </a>
-        <Link
-          href="/machines/biomass-pellet-burner"
-          className="rounded-xl border border-brand/40 px-4 py-3 text-sm font-bold text-brand"
-        >
-          Specs
-        </Link>
       </div>
     </div>
   );

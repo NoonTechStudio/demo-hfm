@@ -67,19 +67,65 @@ body {
   animation: rise 0.6s ease-out both;
 }
 
-@keyframes marquee {
-  to {
-    transform: translateX(-50%);
+/* Home page: the sev machine, sized from one width so the falling sev lines up with its outlet. */
+.showroom-hero {
+  --w: 36rem;
+}
+.showroom-machine {
+  position: relative;
+  width: var(--w);
+  margin-top: 1.5rem;
+  margin-left: -0.75rem;
+  /* outlet sits on the section edge; the foot stands in the next section */
+  margin-bottom: calc(var(--w) * -0.13);
+}
+.showroom-fall {
+  position: absolute;
+  top: 66%;
+  left: 11.5%;
+  width: 15.5%;
+  /* long enough to reach the heap; the wrapper clips the rest */
+  height: 90rem;
+}
+.showroom-heap {
+  position: absolute;
+  bottom: -1px;
+  left: calc(var(--w) * 0.193 - 0.75rem);
+  width: 38rem;
+  transform: translateX(-50%);
+}
+@media (min-width: 48rem) {
+  .showroom-hero {
+    --w: min(58vw, 60rem);
+  }
+  .showroom-stage {
+    padding-bottom: clamp(5rem, 22rem - 17vw, 13rem);
+  }
+  .showroom-machine {
+    position: absolute;
+    bottom: 0;
+    left: 42%;
+    margin: 0 0 calc(var(--w) * -0.13);
+  }
+  .showroom-heap {
+    left: calc(42% + var(--w) * 0.193);
+    width: 46rem;
   }
 }
-.marquee {
-  animation: marquee 28s linear infinite;
+
+@keyframes sev-fall {
+  to {
+    transform: translateY(120px);
+  }
+}
+.sev-fall {
+  animation: sev-fall 1.6s linear infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .wa-pulse,
   .rise,
-  .marquee {
+  .sev-fall {
     animation: none;
   }
 }
